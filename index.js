@@ -1,5 +1,5 @@
 import { createStore } from './store.js';
-// import { MiniQueryCache } from './cache.js';
+import { MiniQueryCache } from './cache.js';
 
 console.log("=== TESTING ZUSTAND STORE ===");
 const counterStore = createStore({ count: 0 });
@@ -16,3 +16,14 @@ unsubscribeStore(); // Turn it off
 // test for the cache 
 console.log("==== TESTING THE TANSTACK QUERY ====")
 
+const apiCache = new MiniQueryCache();
+
+// Subscribe to cache updates
+apiCache.subscribe((key, state) => {
+  console.log(`Cache [${key}]: Status is now -> ${state.status} | Data:`, state.data);
+});
+
+// A dummy network request that takes 1 second to complete
+const mockApiCall = () => new Promise((resolve) => setTimeout(() => resolve({ id: 101, user: "Rise" }), 1000));
+
+apiCache.fetch('user_data', mockApiCall);

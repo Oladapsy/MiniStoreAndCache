@@ -23,7 +23,7 @@
 // // Output: Alice can be reached at alice@example.com.
 
 // Tanstack:
-class MiniQueryCache {
+export class MiniQueryCache {
   // the constructor initializes new object
   constructor() {
     this.cache = new Map(); // Holds query states keyed by a string
